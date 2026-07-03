@@ -1,0 +1,107 @@
+/* ==========================================================================
+   FINEDGE — DESIGN TOKENS
+   --------------------------------------------------------------------------
+   This file holds every color, font, spacing, and sizing value used on the
+   site. Nothing else in the CSS should contain a raw hex code or px value
+   for these things — always reference the variable below.
+
+   WHY THIS FILE EXISTS:
+   If the project lead says "make the gold a bit darker" or "bump up body
+   text size," you only ever change it here. Every page updates at once.
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------
+     1. BRAND COLORS (from brand brief — do not change without sign-off)
+     -------------------------------------------------------------------- */
+  --color-navy: #07162F;        /* Primary — headers, nav, footer, dark sections */
+  --color-gold: #C8902F;        /* Secondary Gold — CTAs, key metrics, sparingly */
+  --color-gold-rich: #B67A1A;   /* Rich Gold — hover/active state for gold elements */
+  --color-white: #FFFFFF;
+  --color-grey-light: #F7F8FA;  /* Section backgrounds, alternating with white */
+  --color-text-dark: #1B2430;   /* Body copy on light backgrounds */
+
+  /* --------------------------------------------------------------------
+     2. DERIVED / SUPPORTING COLORS
+     Not in the original brief, but needed for a functioning UI (borders,
+     disabled states, form feedback). Kept close to the brand palette so
+     nothing feels off-brand.
+     -------------------------------------------------------------------- */
+  --color-navy-tint-90: #0E2340;   /* slightly lighter navy — card backgrounds on dark sections */
+  --color-navy-tint-70: #24344B;   /* muted navy — secondary text on dark backgrounds */
+  --color-border: #E3E6EC;         /* hairline dividers, input borders */
+  --color-text-muted: #5B6472;     /* secondary/caption text on light backgrounds */
+  --color-success: #2E7D5B;        /* form success messages */
+  --color-error: #B3412C;          /* form error messages */
+  --color-gold-tint: #F4E9D8;      /* faint gold wash — badges, highlighted table rows */
+
+  /* --------------------------------------------------------------------
+     3. TYPOGRAPHY
+     Display (Fraunces): H1/H2 and the hero statement only. Used sparingly
+       so it stays special — this is the "premium" signal.
+     Body (Inter): everything else — paragraphs, nav, buttons, labels.
+     Mono (IBM Plex Mono): numbers ONLY — stats, %, prices, dates. This is
+       the site's data-backed signature: numerals always look like data.
+     -------------------------------------------------------------------- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Fluid type scale — scales smoothly between mobile (375px) and desktop (1440px) */
+  --text-xs:    clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);   /* captions, legal */
+  --text-sm:    clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);  /* small UI text */
+  --text-base:  clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);       /* body copy */
+  --text-lg:    clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);     /* lead paragraphs */
+  --text-xl:    clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);     /* H4 */
+  --text-2xl:   clamp(1.75rem, 1.5rem + 1.2vw, 2.5rem);        /* H3 */
+  --text-3xl:   clamp(2.25rem, 1.8rem + 2.2vw, 3.5rem);        /* H2 */
+  --text-4xl:   clamp(2.75rem, 2rem + 3.5vw, 4.75rem);         /* H1 / hero */
+  --text-stat:  clamp(2.5rem, 1.9rem + 3vw, 4rem);             /* mono stat numbers */
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.02em;   /* headlines */
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;     /* eyebrows / uppercase labels */
+
+  /* --------------------------------------------------------------------
+     4. SPACING SCALE
+     Generous by default — premium/elegant reads through breathing room.
+     -------------------------------------------------------------------- */
+  --space-2xs: 0.5rem;    /* 8px */
+  --space-xs:  0.75rem;   /* 12px */
+  --space-sm:  1rem;      /* 16px */
+  --space-md:  1.5rem;    /* 24px */
+  --space-lg:  2.5rem;    /* 40px */
+  --space-xl:  4rem;      /* 64px */
+  --space-2xl: 6rem;      /* 96px */
+  --space-3xl: 8rem;      /* 128px — between major page sections on desktop */
+
+  /* --------------------------------------------------------------------
+     5. LAYOUT
+     -------------------------------------------------------------------- */
+  --container-max: 1200px;
+  --container-padding: clamp(1.25rem, 4vw, 3rem); /* side padding, mobile → desktop */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --header-height: 84px;
+
+  /* --------------------------------------------------------------------
+     6. MOTION
+     Smooth, subtle, single-use. Nothing loops, nothing bounces.
+     -------------------------------------------------------------------- */
+  --transition-fast: 180ms ease;
+  --transition-base: 320ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --reveal-distance: 14px; /* how far scroll-reveal elements travel while fading in */
+
+  /* --------------------------------------------------------------------
+     7. SHADOWS
+     Very light — this brand doesn't do heavy drop shadows.
+     -------------------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgba(7, 22, 47, 0.06);
+  --shadow-md: 0 4px 16px rgba(7, 22, 47, 0.08);
+  --shadow-lg: 0 12px 32px rgba(7, 22, 47, 0.12);
+}

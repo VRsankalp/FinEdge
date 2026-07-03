@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinEdge | Premium Financial Consultancy for Growing Businesses</title>
+  <meta name="description" content="FinEdge is a premium financial consultancy helping growing businesses plan, invest, and scale with clarity and confidence. Book a free consultation today.">
+
+  <!-- Google Fonts: Fraunces (display), Inter (body), IBM Plex Mono (data/numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Design system CSS — load order matters, see README.md -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- ==================================================================
+       HEADER
+       Copied in directly from includes/header.html. If you update the
+       nav (add/remove a page, rename a link), update includes/header.html
+       FIRST, then copy the change into every page — including this one.
+       aria-current="page" is set on Home since this IS index.html.
+       ================================================================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="site-header__logo">Fin<span>Edge</span></a>
+
+      <button
+        class="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <ul class="main-nav__list">
+          <li><a href="index.html" class="main-nav__link" aria-current="page">Home</a></li>
+          <li><a href="about.html" class="main-nav__link">About Us</a></li>
+          <li><a href="services.html" class="main-nav__link">Services</a></li>
+          <li><a href="industries.html" class="main-nav__link">Industries</a></li>
+          <li><a href="why-choose-us.html" class="main-nav__link">Why FinEdge</a></li>
+          <li><a href="process.html" class="main-nav__link">How We Work</a></li>
+          <li><a href="blog/index.html" class="main-nav__link">Insights</a></li>
+          <li><a href="contact.html" class="main-nav__link">Contact</a></li>
+        </ul>
+
+        <div class="site-header__actions">
+          <a href="book-consultation.html" class="btn btn--primary">Book a Consultation</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================================================================
+         1. HERO
+         PLACEHOLDER COPY — headline/subhead below are drafted by Claude
+         in FinEdge's brand voice, not supplied in the brief. Swap for
+         approved copy before this goes live.
+         ================================================================ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <p class="eyebrow">Financial Consultancy</p>
+          <h1>Clarity for every financial decision your business makes.</h1>
+          <p class="lead" style="margin-top: var(--space-md);">
+            FinEdge partners with growing businesses to plan, invest, and
+            scale — backed by data, disciplined process, and advisors who
+            treat your numbers as seriously as you do.
+          </p>
+          <div class="hero__actions">
+            <a href="book-consultation.html" class="btn btn--primary">Book a Consultation</a>
+            <a href="services.html" class="btn btn--ghost">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <!-- Abstract line-chart graphic standing in for a hero photo —
+               reinforces "data-backed" without generic stock imagery.
+               aria-hidden because it's decorative; no info conveyed. -->
+          <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- faint grid -->
+            <g stroke="#24344B" stroke-width="1">
+              <line x1="0" y1="40" x2="320" y2="40" />
+              <line x1="0" y1="90" x2="320" y2="90" />
+              <line x1="0" y1="140" x2="320" y2="140" />
+              <line x1="0" y1="190" x2="320" y2="190" />
+            </g>
+            <!-- the "edge" line -->
+            <polyline
+              points="10,170 60,150 100,160 140,110 180,120 220,70 260,80 310,30"
+              stroke="#C8902F"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="310" cy="30" r="5" fill="#C8902F" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. STAT STRIP
+         PLACEHOLDER NUMBERS — illustrative only, not real FinEdge data.
+         Replace with actual figures once the project lead confirms them.
+         ================================================================ -->
+    <section class="section--tight">
+      <div class="container stat-strip">
+        <div class="stat-item reveal">
+          <span class="stat-highlight mono-figure">150+</span>
+          <span class="stat-item__label">Businesses advised</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-highlight mono-figure">12+</span>
+          <span class="stat-item__label">Years of experience</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-highlight mono-figure">98%</span>
+          <span class="stat-item__label">Client retention</span>
+        </div>
+        <div class="stat-item reveal">
+          <span class="stat-highlight mono-figure">24/7</span>
+          <span class="stat-item__label">Advisory support</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. SERVICES PREVIEW
+         Teaser only — full detail lives on services.html. Card copy is
+         placeholder; align category names with the project lead.
+         ================================================================ -->
+    <section class="section section--alt">
+      <div class="container">
+        <p class="eyebrow reveal">What We Do</p>
+        <h2 class="reveal">Services built around how your business actually grows</h2>
+        <p class="lead reveal" style="margin-top: var(--space-sm); margin-bottom: var(--space-xl);">
+          From day-to-day financial planning to long-term investment
+          strategy, every engagement starts with your numbers, not a
+          template.
+        </p>
+
+        <div class="grid grid--4">
+          <div class="card reveal">
+            <h3 class="card__title">Financial Planning</h3>
+            <p class="card__text">Structured, forward-looking plans that turn revenue into a real growth strategy.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card__title">Investment Strategy</h3>
+            <p class="card__text">Portfolio and capital allocation guidance built around your risk appetite and timeline.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card__title">Tax Advisory</h3>
+            <p class="card__text">Proactive tax planning that keeps you compliant and keeps more capital working for you.</p>
+          </div>
+          <div class="card reveal">
+            <h3 class="card__title">Risk Management</h3>
+            <p class="card__text">Identify exposure before it becomes a problem, with a plan to manage it either way.</p>
+          </div>
+        </div>
+
+        <div class="text-center reveal" style="margin-top: var(--space-xl);">
+          <a href="services.html" class="btn btn--ghost">View All Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. WHY CHOOSE FINEDGE PREVIEW
+         ================================================================ -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Why FinEdge</p>
+        <h2 class="reveal">Advisors who treat your business like their own</h2>
+
+        <div class="grid grid--3" style="margin-top: var(--space-xl);">
+          <div class="reveal">
+            <h4>Data-backed, not gut-feel</h4>
+            <p class="card__text" style="margin-top: var(--space-2xs);">Every recommendation is grounded in your actual numbers, tracked and reviewed on a regular cadence.</p>
+          </div>
+          <div class="reveal">
+            <h4>Dedicated advisor, always</h4>
+            <p class="card__text" style="margin-top: var(--space-2xs);">One point of contact who knows your business — not a rotating support queue.</p>
+          </div>
+          <div class="reveal">
+            <h4>Transparent, upfront pricing</h4>
+            <p class="card__text" style="margin-top: var(--space-2xs);">No hidden fees, no surprise invoices. You'll know the cost before we start.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="margin-top: var(--space-xl);">
+          <a href="why-choose-us.html" class="btn btn--ghost">More Reasons to Choose Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. PROCESS TEASER
+         Numbered because this genuinely is a sequence — step 2 can't
+         happen before step 1. Full detail lives on process.html.
+         ================================================================ -->
+    <section class="section section--alt">
+      <div class="container">
+        <p class="eyebrow reveal">How We Work</p>
+        <h2 class="reveal">A disciplined process, from first call to results</h2>
+
+        <div class="process-steps" style="margin-top: var(--space-xl);">
+          <div class="process-step reveal">
+            <p class="process-step__number"></p>
+            <h4 class="process-step__title">Discovery</h4>
+            <p class="process-step__text">We learn your business, your numbers, and what "success" actually means to you.</p>
+          </div>
+          <div class="process-step reveal">
+            <p class="process-step__number"></p>
+            <h4 class="process-step__title">Strategy</h4>
+            <p class="process-step__text">A tailored financial plan, built around your goals and timeline — not a template.</p>
+          </div>
+          <div class="process-step reveal">
+            <p class="process-step__number"></p>
+            <h4 class="process-step__title">Execution</h4>
+            <p class="process-step__text">We implement the plan alongside you, adjusting as your business moves.</p>
+          </div>
+          <div class="process-step reveal">
+            <p class="process-step__number"></p>
+            <h4 class="process-step__title">Review</h4>
+            <p class="process-step__text">Regular check-ins to track progress against the numbers that matter.</p>
+          </div>
+        </div>
+
+        <div class="reveal" style="margin-top: var(--space-xl);">
+          <a href="process.html" class="btn btn--ghost">See the Full Process</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. INDUSTRIES STRIP
+         Lightweight teaser — full detail lives on industries.html.
+         ================================================================ -->
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Industries We Serve</p>
+        <h2 class="reveal">Built for founders across sectors</h2>
+
+        <div class="industry-tags reveal" style="margin-top: var(--space-lg);">
+          <a href="industries.html" class="industry-tag">Technology &amp; SaaS</a>
+          <a href="industries.html" class="industry-tag">Manufacturing</a>
+          <a href="industries.html" class="industry-tag">Healthcare</a>
+          <a href="industries.html" class="industry-tag">Retail &amp; E-commerce</a>
+          <a href="industries.html" class="industry-tag">Real Estate</a>
+          <a href="industries.html" class="industry-tag">Professional Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CTA BANNER
+         One action only — no competing buttons in a closing section.
+         ================================================================ -->
+    <section class="section section--dark cta-banner">
+      <div class="container">
+        <h2 class="cta-banner__heading reveal">Ready to see what a clear financial plan looks like?</h2>
+        <a href="book-consultation.html" class="btn btn--primary reveal">Book a Free Consultation</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================================================================
+       FOOTER
+       Copied in directly from includes/footer.html. Contact details
+       below are PLACEHOLDERS — see README.md assumption #2.
+       ================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <p class="site-footer__brand">Fin<span>Edge</span></p>
+          <p class="site-footer__tagline">
+            Financial consultancy built on clarity, discipline, and
+            measurable outcomes for growing businesses.
+          </p>
+        </div>
+
+        <div>
+          <p class="site-footer__heading">Company</p>
+          <ul class="site-footer__list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="why-choose-us.html">Why FinEdge</a></li>
+            <li><a href="process.html">How We Work</a></li>
+            <li><a href="blog/index.html">Insights</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="site-footer__heading">Services</p>
+          <ul class="site-footer__list">
+            <li><a href="services.html">Our Services</a></li>
+            <li><a href="industries.html">Industries We Serve</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="book-consultation.html">Book a Consultation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="site-footer__heading">Contact</p>
+          <ul class="site-footer__list">
+            <!-- PLACEHOLDER contact details — replace before launch -->
+            <li><a href="mailto:hello@finedge-placeholder.com">hello@finedge-placeholder.com</a></li>
+            <li><a href="tel:+910000000000">+91 00000 00000</a></li>
+            <li>Sector Placeholder, Greater Noida, IN</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; <span id="footer-year">2026</span> FinEdge Consultancy. All rights reserved.</p>
+        <div class="site-footer__legal-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-conditions.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

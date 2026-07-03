@@ -1,0 +1,49 @@
+<!--
+  FINEDGE — SHARED HEADER
+  ------------------------------------------------------------------------
+  HOW TO USE THIS FILE:
+  Option A (simplest, zero setup): copy everything below and paste it as
+  the first thing inside <body> on every page. Update aria-current="page"
+  to match whichever nav link points at the current page.
+
+  Option B (auto-injected): leave a single line in your page —
+    <div data-include="header"></div>
+  — and js/includes.js will fetch this file and drop it in at runtime.
+  This ONLY works when the site is served over http(s), e.g. via
+  `npx live-server`, VS Code Live Server, or GitHub Pages. Opening the
+  HTML file directly by double-clicking it (file://) will NOT work — the
+  browser blocks the fetch. See README.md.
+-->
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="index.html" class="site-header__logo">Fin<span>Edge</span></a>
+
+    <button
+      class="nav-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="main-nav"
+    >
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary">
+      <ul class="main-nav__list">
+        <li><a href="index.html" class="main-nav__link">Home</a></li>
+        <li><a href="about.html" class="main-nav__link">About Us</a></li>
+        <li><a href="services.html" class="main-nav__link">Services</a></li>
+        <li><a href="industries.html" class="main-nav__link">Industries</a></li>
+        <li><a href="why-choose-us.html" class="main-nav__link">Why FinEdge</a></li>
+        <li><a href="process.html" class="main-nav__link">How We Work</a></li>
+        <li><a href="blog/index.html" class="main-nav__link">Insights</a></li>
+        <li><a href="contact.html" class="main-nav__link">Contact</a></li>
+      </ul>
+
+      <div class="site-header__actions">
+        <a href="book-consultation.html" class="btn btn--primary">Book a Consultation</a>
+      </div>
+    </nav>
+  </div>
+</header>

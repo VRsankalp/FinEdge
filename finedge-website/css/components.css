@@ -1,0 +1,635 @@
+/* ==========================================================================
+   FINEDGE — COMPONENTS
+   --------------------------------------------------------------------------
+   Every reusable piece of UI lives here: buttons, header, footer, cards,
+   forms. If you copy the header/footer markup from includes/header.html
+   and includes/footer.html into a page, this file is what styles it.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------
+   1. BUTTONS
+   Three variants only, on purpose — a premium brand doesn't need six
+   button styles. Gold is reserved for the primary CTA action per page.
+   -------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-base),
+              border-color var(--transition-base),
+              color var(--transition-base),
+              transform var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Primary CTA — gold. Use once per section, max. This is the "sparingly"
+   rule from the brand brief enforced structurally: don't reach for this
+   class more than once above the fold. */
+.btn--primary {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  border-color: var(--color-gold);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background-color: var(--color-gold-rich);
+  border-color: var(--color-gold-rich);
+}
+
+/* Secondary — navy solid. The default "go to a page" action. */
+.btn--secondary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-color: var(--color-navy);
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background-color: var(--color-navy-tint-90);
+}
+
+/* Ghost — outline only, for secondary actions sitting next to a primary
+   button (e.g. "Learn more" beside "Book a Consultation"). */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Ghost variant for use on dark/navy backgrounds */
+.btn--ghost-light {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: var(--color-navy-tint-70);
+}
+
+.btn--ghost-light:hover,
+.btn--ghost-light:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  border-color: var(--color-white);
+}
+
+/* Universal focus state — visible keyboard focus is not optional */
+.btn:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------
+   2. SITE HEADER / NAVIGATION
+   Markup lives in includes/header.html — copy it as-is into every page
+   (or let js/includes.js inject it — see README).
+   -------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.site-header__logo {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--color-navy);
+  letter-spacing: var(--tracking-tight);
+}
+
+.site-header__logo span {
+  color: var(--color-gold);
+}
+
+.main-nav__list {
+  display: none;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.main-nav__link {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-dark);
+  position: relative;
+  padding-block: var(--space-2xs);
+}
+
+/* Understated hover — a thin gold underline that grows from the center,
+   not a color swap. Matches "smooth, not flashy." */
+.main-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-gold);
+  transition: width var(--transition-base), left var(--transition-base);
+}
+
+.main-nav__link:hover::after,
+.main-nav__link[aria-current="page"]::after {
+  width: 100%;
+  left: 0;
+}
+
+.main-nav__link[aria-current="page"] {
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.site-header__actions {
+  display: none;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Mobile nav toggle — visible under 1024px, wired up in main.js */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+}
+
+.nav-toggle__bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-navy);
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile nav panel */
+.main-nav {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  background-color: var(--color-white);
+  padding: var(--space-lg) var(--container-padding);
+  transform: translateY(-8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform var(--transition-base), opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.main-nav.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.main-nav.is-open .main-nav__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.main-nav.is-open .site-header__actions {
+  display: flex;
+  margin-top: var(--space-lg);
+}
+
+@media (min-width: 1024px) {
+  .nav-toggle { display: none; }
+
+  .main-nav {
+    position: static;
+    inset: auto;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .main-nav__list {
+    display: flex;
+  }
+
+  .site-header__actions {
+    display: flex;
+  }
+}
+
+/* --------------------------------------------------------------------
+   3. SITE FOOTER
+   Markup lives in includes/footer.html.
+   -------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-navy);
+  color: var(--color-navy-tint-70);
+  padding-block: var(--space-2xl) var(--space-lg);
+}
+
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-xl);
+  grid-template-columns: 1fr;
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-navy-tint-90);
+}
+
+@media (min-width: 768px) {
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.site-footer__brand {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-sm);
+}
+
+.site-footer__brand span {
+  color: var(--color-gold);
+}
+
+.site-footer__tagline {
+  max-width: 32ch;
+  font-size: var(--text-sm);
+}
+
+.site-footer__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-white);
+  margin-bottom: var(--space-md);
+}
+
+.site-footer__list li {
+  margin-bottom: var(--space-xs);
+}
+
+.site-footer__list a {
+  font-size: var(--text-sm);
+  transition: color var(--transition-fast);
+}
+
+.site-footer__list a:hover {
+  color: var(--color-gold);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  font-size: var(--text-xs);
+}
+
+@media (min-width: 768px) {
+  .site-footer__bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.site-footer__legal-links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.site-footer__legal-links a:hover {
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------
+   4. CARDS
+   Generic card used for services, industries, blog listings, etc.
+   -------------------------------------------------------------------- */
+.card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+
+.card__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-md);
+  color: var(--color-gold-rich);
+}
+
+.card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: var(--space-2xs);
+}
+
+.card__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* --------------------------------------------------------------------
+   5. FORMS
+   Shared by Contact and Book a Consultation pages.
+   -------------------------------------------------------------------- */
+.form-field {
+  margin-bottom: var(--space-md);
+}
+
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: var(--space-2xs);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-white);
+  font-size: var(--text-base);
+  transition: border-color var(--transition-fast);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--color-gold);
+}
+
+.form-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2xs);
+}
+
+.form-error {
+  font-size: var(--text-xs);
+  color: var(--color-error);
+  margin-top: var(--space-2xs);
+  display: none;
+}
+
+.form-field.has-error .form-input,
+.form-field.has-error .form-textarea,
+.form-field.has-error .form-select {
+  border-color: var(--color-error);
+}
+
+.form-field.has-error .form-error {
+  display: block;
+}
+
+.form-success {
+  background-color: var(--color-gold-tint);
+  border: 1px solid var(--color-gold);
+  color: var(--color-navy);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  display: none;
+}
+
+.form-success.is-visible {
+  display: block;
+}
+
+/* --------------------------------------------------------------------
+   6. HERO
+   Two-column on desktop (copy left, visual right), stacked on mobile.
+   Kept generic enough to reuse on other pages with a shorter variant
+   if needed later (.hero--compact).
+   -------------------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-2xl);
+}
+
+@media (min-width: 1024px) {
+  .hero { padding-block: var(--space-3xl); }
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+/* Abstract line-chart visual — replaces a stock photo. Deliberately
+   minimal: one gold line (the "edge"), thin navy grid, no labels
+   cluttering it up. Lives inside a soft navy card. */
+.hero__visual {
+  background-color: var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl) var(--space-lg);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__visual svg {
+  width: 100%;
+  height: auto;
+}
+
+/* --------------------------------------------------------------------
+   7. STAT STRIP
+   A row of key metrics in mono numerals. This is one of the few places
+   gold is used at scale — intentional, per the brand's "sparingly" rule.
+   -------------------------------------------------------------------- */
+.stat-strip {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .stat-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item__label {
+  display: block;
+  margin-top: var(--space-2xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------
+   8. PROCESS STEPS
+   Numbered on purpose — this content IS a sequence (step 1 must happen
+   before step 2), so numbering encodes real information.
+   -------------------------------------------------------------------- */
+.process-steps {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+  counter-reset: step;
+}
+
+@media (min-width: 768px) {
+  .process-steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.process-step {
+  position: relative;
+  padding-top: var(--space-lg);
+  border-top: 2px solid var(--color-border);
+}
+
+.process-step__number {
+  counter-increment: step;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-gold-rich);
+  margin-bottom: var(--space-sm);
+}
+
+.process-step__number::before {
+  content: "0" counter(step);
+}
+
+.process-step__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-navy);
+  margin-bottom: var(--space-2xs);
+}
+
+.process-step__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: var(--leading-relaxed);
+}
+
+/* --------------------------------------------------------------------
+   9. INDUSTRY TAGS
+   Simple pill row — deliberately lighter-weight than full cards, since
+   this is a teaser strip, not the full Industries page content.
+   -------------------------------------------------------------------- */
+.industry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.industry-tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-navy);
+  background-color: var(--color-grey-light);
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.industry-tag:hover {
+  background-color: var(--color-gold-tint);
+  border-color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------
+   10. CTA BANNER
+   Full-width dark section used to close out a page with one clear
+   action. Only one primary button here — no competing choices.
+   -------------------------------------------------------------------- */
+.cta-banner {
+  text-align: center;
+}
+
+.cta-banner__heading {
+  max-width: 32ch;
+  margin-inline: auto;
+  margin-bottom: var(--space-lg);
+}
